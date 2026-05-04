@@ -60,12 +60,14 @@ const Step32Sales = () => {
 
   const [ctaUrl, setCtaUrl] = useState(() => buildCtaUrl());
 
-  const handleCheckoutClick = () => {
+  const handleCheckoutClick = (e: React.MouseEvent) => {
+    e.preventDefault();
     trackStandardEvent("InitiateCheckout", {
       content_name: "Mounjaro Gelatin",
       currency: "USD",
       value: 8,
     });
+    window.open(ctaUrl, "_blank", "noopener,noreferrer");
   };
 
   // Atualiza a URL após o pixel ter tempo de injetar os params
